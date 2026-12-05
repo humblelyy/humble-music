@@ -1,15 +1,21 @@
 {
-  "latestVersion": "2.3.1",
+  "latestVersion": "2.3.2",
   "downloadPage": "https://humblemusic.vercel.app/download",
   "releaseUrl": "https://github.com/humblelyy/humble-music/releases/tag/Humble_Music",
   "apkUrl": "https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm64.apk",
   "arm64ApkUrl": "https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm64.apk",
   "arm32ApkUrl": "https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm32.apk",
-  "releaseDate": "17/11/2026",
+  "releaseDate": "05/12/2026",
   "changelog": [
-    "Bugs fixed.",
+    "Fixed the Spotify Login System",
+    "Fixed the Lossless experience.",
+    "Fixed the Spotify Playlist Loading Sections",
+    "Fixed the Spotify Liked Songs Shows",
     "Improved the User experience.",
-    "Added More Extensions.",
-    "Fixed the Lossless experience."
+    "Removed the HUMBLE Ui",
+    "Added More Logins Youtube and Dezzer",
+    "Added More Extensions."
+    
+    
   ]
 }
