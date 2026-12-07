@@ -1,11 +1,11 @@
 {
-  "latestVersion": "2.3.2",
+  "latestVersion": "2.0.0",
   "downloadPage": "https://humblemusic.vercel.app/download",
   "releaseUrl": "https://github.com/humblelyy/humble-music/releases/tag/Humble_Music",
-  "apkUrl": "https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm64.apk",
-  "arm64ApkUrl": "https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm64.apk",
-  "arm32ApkUrl": "https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm32.apk",
-  "releaseDate": "05/12/2026",
+  "apkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk",
+  "arm64ApkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk",
+  "arm32ApkUrl": "",
+  "releaseDate": "07/12/2026",
   "changelog": [
     "Fixed the Spotify Login System",
     "Fixed the Lossless experience.",
