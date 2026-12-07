@@ -4,9 +4,9 @@ const ROOT = ''
 // DOWNLOAD LINKS: Update RELEASE.arm64 / RELEASE.arm32 when new APKs are published.
 // iOS and Android TV are intentionally unavailable until official packages are ready.
 const RELEASE = {
-  tag: 'https://github.com/humblelyy/humble-music/releases/tag/Humble_Music',
-  arm32: 'https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm32.apk',
-  arm64: 'https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm64.apk',
+  tag: 'https://github.com/humblelyy/Humble-Music-Player-/releases/tag/v2.0.0',
+  arm32: '',
+  arm64: 'https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk',
 }
 const app = document.querySelector('#app')
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
