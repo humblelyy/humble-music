@@ -5,7 +5,7 @@ const ROOT = ''
 // iOS and Android TV are intentionally unavailable until official packages are ready.
 const RELEASE = {
   tag: 'https://github.com/humblelyy/Humble-Music-Player-/releases/tag/v2.0.0',
-  arm32: '',
+  arm32: 'https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk',
   arm64: 'https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk',
 }
 const app = document.querySelector('#app')
