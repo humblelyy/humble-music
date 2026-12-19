@@ -773,8 +773,8 @@ html[data-theme="light"] .scroll-stack-card .latest-screen-image img{background:
 .fold-send:active{transform:scale(.97)}
 .fold-send:focus-visible{outline:2px solid #D6C39A;outline-offset:4px}
 .fold-send:disabled{cursor:progress}
-.fold-send__flap{position:absolute;inset:0;z-index:2;display:block;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.04));clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:50% 0;opacity:.95;backface-visibility:visible}
-.fold-send__plane{position:relative;z-index:3;display:inline-block;font-size:22px;line-height:1;will-change:transform,opacity}
+.fold-send__flap{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 55%);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;backface-visibility:visible;opacity:.8}
+.fold-send__plane{position:relative;z-index:1;display:inline-block;font-size:18px;line-height:1;will-change:transform,opacity}
 .fold-send__label{position:relative;z-index:1;white-space:nowrap}
 .fold-send:not(.is-success):not(.is-sending):hover .fold-send__plane{transform:translate(5px,-4px) rotate(-15deg)}
 .fold-send.is-sending{background:#343437;color:#fafafa}
@@ -786,9 +786,20 @@ html[data-theme="light"] .scroll-stack-card .latest-screen-image img{background:
 .fold-send.is-error{background:#f29b91;color:#2B1715}
 .report-submit-note{margin:0;max-width:440px;color:#BFC5BA;font-size:12px;line-height:1.65}
 .report-privacy-note{max-width:820px;margin:16px auto 0;color:#9FA69A;font-size:12px;line-height:1.65}
-@keyframes foldSendFold{0%{transform:perspective(220px) rotateX(0deg);opacity:.95}100%{transform:perspective(220px) rotateX(175deg);opacity:.15}}100%{transform:rotateX(155deg)}}
-@keyframes foldSendFly{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}55%{transform:translate(20px,-14px) rotate(-22deg) scale(1.12);opacity:1}100%{transform:translate(72px,-66px) rotate(-48deg) scale(.45);opacity:0}}55%{transform:translate(9px,-7px) rotate(-18deg);opacity:1}100%{transform:translate(19px,-24px) rotate(-28deg);opacity:0}}
-@keyframes foldSendPop{0%{transform:scale(.6) rotate(-35deg);opacity:.2}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1);opacity:1}}
+@keyframes foldSendFold {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(155deg); }
+}
+@keyframes foldSendFly {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  55% { transform: translate(9px, -7px) rotate(-18deg); opacity: 1; }
+  100% { transform: translate(19px, -24px) rotate(-28deg); opacity: 0; }
+}
+@keyframes foldSendPop {
+  0% { transform: scale(.6) rotate(-35deg); opacity: .2; }
+  70% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1); opacity: 1; }
+}
 html[data-theme="light"] .report-form{background:linear-gradient(145deg,#F9F7EF,#EAE8DE);border-color:rgba(119,94,53,.3);box-shadow:0 24px 60px rgba(32,39,32,.09)}
 html[data-theme="light"] .report-form-intro{border-color:rgba(32,39,32,.12)}
 html[data-theme="light"] .report-form-intro h2,html[data-theme="light"] .report-field>span{color:#202720}

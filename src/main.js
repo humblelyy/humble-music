@@ -227,21 +227,24 @@ function wireReportForm(form) {
   label.textContent = 'Sending'
   plane.textContent = '➤'
   if (note) note.textContent = 'Folding your report…'
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   try {
-   // Use CSS animations on the actual visible button elements. Restart them
-   // explicitly so repeated clicks always replay the full sequence.
-   flap.style.animation = 'none'
-   plane.style.animation = 'none'
-   void flap.offsetWidth
-   void plane.offsetWidth
-   if (!reduced) {
-    flap.style.animation = 'foldSendFold 650ms cubic-bezier(.22,1,.36,1) forwards'
-    plane.style.animation = 'foldSendFly 850ms cubic-bezier(.22,1,.36,1) 650ms forwards'
-    if (note) note.textContent = 'Folding your report…'
-    await new Promise(resolve => window.setTimeout(resolve, 1500))
+   if (!reduced && flap && plane && flap.animate && plane.animate) {
+    const foldAnimation = flap.animate(
+     [{transform:'perspective(180px) rotateX(0deg)',opacity:.85},{transform:'perspective(180px) rotateX(155deg)',opacity:1}],
+     {duration:480,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}
+    )
+    await foldAnimation.finished
+    if (note) note.textContent = 'Sending your report…'
+    const flightAnimation = plane.animate(
+     [{transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+      {transform:'translate(9px,-7px) rotate(-18deg) scale(1.05)',opacity:1,offset:.55},
+      {transform:'translate(34px,-44px) rotate(-38deg) scale(.55)',opacity:0}],
+     {duration:570,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}
+    )
+    await flightAnimation.finished
    } else {
-    await new Promise(resolve => window.setTimeout(resolve, 250))
+    await new Promise(resolve => window.setTimeout(resolve, 1050))
    }
    githubTab.location.href = issueUrl
    sendButton.classList.remove('is-sending'); sendButton.classList.add('is-success')

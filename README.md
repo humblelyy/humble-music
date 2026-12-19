@@ -1,167 +1,124 @@
-# 🎧 HUMBLE MUSIC
+<div align="center">
 
-<p align="center">
-  <img src="assets/logo.jpeg" width="150" alt="HUMBLE MUSIC Logo">
-</p>
+  <img src="public/logo.png" alt="HUMBLE MUSIC logo" width="132" />
 
-<h1 align="center">HUMBLE MUSIC</h1>
+  <h1>HUMBLE MUSIC</h1>
 
-<p align="center">
-  <strong>Your Music. Your Experience.</strong>
-</p>
+  <p><strong>Your music. Your experience.</strong></p>
+  <p>A personalized Android music experience with two distinct interfaces — Classic and HUMBLE.</p>
 
-<p align="center">
-  An Android music experience with a bold, neo-brutalist web home.
-</p>
+  <p>
+    <a href="https://humblemusic.vercel.app/">Official Website</a> ·
+    <a href="https://github.com/humblelyy/Humble-Music-Player-/releases">Downloads</a> ·
+    <a href="https://github.com/humblelyy/Humble-Music-Player-/issues">Support & Issues</a>
+  </p>
 
-<p align="center">
-  <a href="https://humblemusic.vercel.app">Website</a> ·
-  <a href="https://github.com/humblelyy/humble-music/releases">Downloads</a> ·
-  <a href="https://github.com/humblelyy/humble-music/issues">Issues</a>
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Android-8BAA63?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+    <img src="https://img.shields.io/badge/Studio-HUMBLE%20STUDIO-171717?style=for-the-badge" alt="HUMBLE Studio" />
+    <img src="https://img.shields.io/badge/Interface-Classic%20%2B%20HUMBLE-252525?style=for-the-badge" alt="Two interfaces" />
+  </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-8BAA63?style=flat-square">
-  <img src="https://img.shields.io/badge/Version-2.0.0-black?style=flat-square"> <br>
-  <img src="https://img.shields.io/badge/Developer-HUMBLE%20Studio-black?style=flat-square">
-</p>
+</div>
 
 ---
 
-## ✨ About HUMBLE MUSIC
+## About
 
-**HUMBLE MUSIC** is an Android music application that connects with your Spotify account and brings your music, playlists, and listening experience into a personalized interface.
+**HUMBLE MUSIC** is an Android music app built around a connected Spotify listening experience. It brings music and playlists into a focused interface, with two visual experiences to choose from:
 
-Choose between two interfaces, enjoy your music, and make the experience your own.
+- **Classic UI** — a familiar, straightforward music interface.
+- **HUMBLE UI** — a custom interface with HUMBLE MUSIC's own visual identity.
 
----
+Switch between the available interfaces and make your listening experience feel like yours.
 
-## 🚀 Features
+## Highlights
 
-- 🎵 **Spotify Login** — Connect using your Spotify account.
-- 📚 **Playlists & Songs** — Access your Spotify playlists and music.
-- 🚫 **Ad-Free Playback** — Enjoy uninterrupted playback.
-- 🔊 **High-Quality Audio** — High-quality audio experience.
-- 🖥️ **Classic UI** — A familiar Spotify-style interface.
-- ✨ **HUMBLE UI** — A custom interface designed for HUMBLE MUSIC.
-- 🔄 **Interface Switching** — Switch between different UI experiences.
-- 📱 **Android Support** — Designed for Android devices.
+- **Spotify account sign-in** — connect your Spotify account.
+- **Music and playlists** — access your music library and playlists through the connected experience.
+- **Two interface styles** — choose between Classic UI and HUMBLE UI.
+- **Interface switching** — move between the two available experiences.
+- **Android-focused** — designed for Android devices.
 
----
+> Feature availability can depend on the app build, account, device, and supported Spotify services.
 
-## 🎨 Interfaces
+## Screenshots
 
-### Classic UI
+<div align="center">
+  <h3>Home</h3>
+  <img src="public/assets/app-screens/home.jpeg" alt="HUMBLE MUSIC home screen" width="230" />
+  <br /><br />
+  <h3>Library · Search</h3>
+  <img src="public/assets/app-screens/library.jpeg" alt="HUMBLE MUSIC library screen" width="230" />
+  &nbsp;&nbsp;
+  <img src="public/assets/app-screens/search.jpeg" alt="HUMBLE MUSIC search screen" width="230" />
+  <br /><br />
+  <h3>Artist · Now Playing</h3>
+  <img src="public/assets/app-screens/artist-page.jpeg" alt="HUMBLE MUSIC artist page" width="230" />
+  &nbsp;&nbsp;
+  <img src="public/assets/app-screens/now-playing.jpeg" alt="HUMBLE MUSIC now playing screen" width="230" />
+</div>
 
-A familiar Spotify-style interface designed for a simple and recognizable music experience.
+## Download
 
-### HUMBLE UI
+Get the latest available Android build from the project's GitHub Releases page:
 
-A custom-designed interface with its own visual identity, built around the HUMBLE MUSIC experience.
+<div align="center">
 
----
+  **[Download HUMBLE MUSIC](https://github.com/humblelyy/Humble-Music-Player-/releases/latest)**
 
-## 📸 Preview
+  <sub>Open the latest release and choose the APK asset that matches your device, if multiple builds are provided.</sub>
 
-### Classic UI & HUMBLE UI
+</div>
 
-<p align="center">
-  <img src="public/assets/classic-home.jpeg" width="48%" alt="Classic UI Home">
-  <img src="public/assets/humble-home.jpeg" width="48%" alt="HUMBLE UI Home">
-</p>
+### Install
 
-### Music Player & Library
+1. Download the APK from the [Releases page](https://github.com/humblelyy/Humble-Music-Player-/releases).
+2. Open the downloaded APK on your Android device.
+3. If Android asks, allow installation from the source you used to download the APK.
+4. Complete the installation and open HUMBLE MUSIC.
+5. Follow the in-app sign-in instructions.
 
-<p align="center">
-  <img src="public/assets/classic-player.jpeg" width="48%" alt="Classic Music Player">
-  <img src="public/assets/humble-player.jpeg" width="48%" alt="Humble Music Library">
-</p>
+Only install APKs from a source you trust. Android may display a security warning for apps installed outside the Play Store.
 
----
+## Website
 
-## 📥 Download
+The official website is the place to explore HUMBLE MUSIC, view app previews, find downloads, and access support.
 
-### Android
+**[humblemusic.vercel.app](https://humblemusic.vercel.app/)**
 
-Download HUMBLE MUSIC for your Android device.
+## Report a bug or request a feature
 
-| Architecture | Download |
+Found something that is not working as expected, or have an idea that could improve the app?
+
+- [Open a GitHub issue](https://github.com/humblelyy/Humble-Music-Player-/issues)
+- Use the report option on the [official website](https://humblemusic.vercel.app/) to prepare an issue with the relevant details.
+
+When reporting a bug, include your device model, Android version, app version, steps to reproduce the issue, and screenshots or screen recordings where possible. Do not include passwords, access tokens, or other private account information.
+
+## Project information
+
+| Item | Details |
 |---|---|
-| **ARM64 (64-bit)** | [Download APK](https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm64.apk) |
-| **ARM32 (32-bit)** | [Download APK](https://github.com/humblelyy/humble-music/releases/download/Humble_Music/Humble_Music_arm32.apk) |
+| Project | HUMBLE MUSIC |
+| Platform | Android |
+| Developer | HUMBLE STUDIO |
+| Website | [humblemusic.vercel.app](https://humblemusic.vercel.app/) |
+| Source repository | [Humble-Music-Player-](https://github.com/humblelyy/Humble-Music-Player-) |
+| Releases | [GitHub Releases](https://github.com/humblelyy/Humble-Music-Player-/releases) |
+| Issues | [GitHub Issues](https://github.com/humblelyy/Humble-Music-Player-/issues) |
 
-> ARM64 is recommended for most modern Android devices.
+## Disclaimer
 
-### Platform Availability
+HUMBLE MUSIC is an independent third-party project. It is not affiliated with, endorsed by, or sponsored by Spotify. Spotify and all related names, logos, trademarks, and services belong to their respective owners.
 
-| Platform | Status |
-|---|---|
-| Android | 🟢 Available |
-| iOS | 🕒 Coming Soon |
-| Android TV | 🕒 Coming Soon |
+Use of Spotify services may be subject to Spotify's terms and policies. Users are responsible for ensuring that their use complies with applicable terms.
 
----
-
-## ⚙️ Installation
-
-1. Download the appropriate APK for your device.
-2. Open the downloaded APK.
-3. Allow installation from unknown sources if prompted.
-4. Install HUMBLE MUSIC.
-5. Open the application.
-6. Log in using your Spotify account.
-
----
-
-## 🌐 Official Website
-
-Visit the official HUMBLE MUSIC website to explore the app, access downloads, and check the latest updates.
-
-<p align="center">
-  <a href="https://humblemusic.vercel.app">
-    <strong>humblemusic.vercel.app ↗</strong>
-  </a>
-</p>
-
----
-
-## 🔄 Releases
-
-Check the latest version, changelog, and previous releases.
-
-- [Latest Release](https://github.com/humblelyy/humble-music/releases/latest)
-- [All Releases](https://github.com/humblelyy/humble-music/releases)
-
----
-
-## 🐛 Support & Feedback
-
-Found a bug or have a feature suggestion?
-
-- [Report an Issue](https://github.com/humblelyy/humble-music/issues)
-- [View Releases](https://github.com/humblelyy/humble-music/releases)
-- [Official Website](https://humblemusic.vercel.app)
-
----
-
-## ⚠️ Disclaimer
-
-HUMBLE MUSIC is an independent third-party application and is not affiliated with, endorsed by, or sponsored by Spotify.
-
-Spotify and its associated trademarks, logos, and services belong to their respective owners.
-
-Users are responsible for ensuring their use of the application complies with applicable third-party terms and policies.
-
----
-
-## 💎 HUMBLE STUDIO
+## Credits
 
 Designed and developed by **HUMBLE STUDIO**.
 
-<p align="center">
-  <i>Made with passion for music.</i>
-</p>
-
-<p align="center">
-  <strong>HUMBLE MUSIC</strong>
-</p>
+<div align="center">
+  <img src="public/assets/humble-mark.png" alt="HUMBLE mark" width="56" />
+  <p><strong>HUMBLE MUSIC</strong><br /><sub>Made for the love of music.</sub></p>
+</div>
