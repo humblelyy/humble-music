@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  A personalized music experience built around your Spotify account.
+  An Android music experience with a bold, neo-brutalist web home.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android-8BAA63?style=flat-square">
-  <img src="https://img.shields.io/badge/Version-2.3.1-black?style=flat-square"> <br>
+  <img src="https://img.shields.io/badge/Version-2.0.0-black?style=flat-square"> <br>
   <img src="https://img.shields.io/badge/Developer-HUMBLE%20Studio-black?style=flat-square">
 </p>
 

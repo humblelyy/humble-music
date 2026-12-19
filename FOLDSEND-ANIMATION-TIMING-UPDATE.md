@@ -1,0 +1,1 @@
+The report submit button now plays one complete fold (480ms) followed by one complete paper-plane flight (570ms). The pre-opened GitHub tab is navigated only after the animation completes, avoiding popup blockers. The floating report launcher uses a message-plus icon instead of the decorative star.

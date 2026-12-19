@@ -5,7 +5,7 @@
   "apkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk",
   "arm64ApkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.0.apk",
   "arm32ApkUrl": "",
-  "releaseDate": "07/12/2026",
+  "releaseDate": "2026-12-07",
   "changelog": [
     "Fixed the Spotify Login System",
     "Fixed the Lossless experience.",
@@ -15,7 +15,5 @@
     "Removed the HUMBLE Ui",
     "Added More Logins Youtube and Dezzer",
     "Added More Extensions."
-    
-    
   ]
 }

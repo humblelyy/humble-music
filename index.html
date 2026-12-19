@@ -12,7 +12,6 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
 
-    <meta name="google-site-verification" content="TdAepAV6qHRwSrIPVZWEoqEouE8sjcH3rAGPfTr9POI" />
     
     <meta name="description" content="HUMBLE MUSIC is an Android music app with Spotify account sign-in and two interface options: Classic UI and HUMBLE UI." />
     
@@ -26,14 +25,64 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
+    <link rel="apple-touch-icon" href="/assets/humble-music-classic-logo.webp">
+  <meta property="og:image" content="/assets/humble-music-classic-logo.webp">
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = "dark";
+        try { theme = localStorage.getItem("humble-theme") === "light" ? "light" : "dark"; } catch (_) {}
+        root.setAttribute("data-theme", theme);
+        function syncButtons() {
+          var current = root.getAttribute("data-theme") || "dark";
+          document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+            var next = current === "dark" ? "light" : "dark";
+            button.setAttribute("aria-label", "Switch to " + next + " theme");
+            button.setAttribute("aria-pressed", String(current === "light"));
+            var icon = button.querySelector(".theme-toggle-icon");
+            var label = button.querySelector(".theme-toggle-label");
+            if (icon) icon.textContent = current === "dark" ? "☼" : "☾";
+            if (label) label.textContent = current === "dark" ? "Light mode" : "Dark mode";
+            button.title = "Switch to " + next + " theme";
+          });
+        }
+        function apply(next, x, y) {
+          root.style.setProperty("--wipe-x", (x || window.innerWidth / 2) + "px");
+          root.style.setProperty("--wipe-y", (y || 40) + "px");
+          root.setAttribute("data-wipe-target", next);
+          root.classList.remove("theme-wiping");
+          void root.offsetWidth;
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("humble-theme", next); } catch (_) {}
+          syncButtons();
+          root.classList.add("theme-wiping");
+          window.setTimeout(function () {
+            root.classList.remove("theme-wiping");
+            root.removeAttribute("data-wipe-target");
+          }, 900);
+        }
+        document.addEventListener("click", function (event) {
+          var button = event.target && event.target.closest ? event.target.closest("[data-theme-toggle]") : null;
+          if (!button) return;
+          event.preventDefault();
+          var next = (root.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+          apply(next, event.clientX, event.clientY);
+        });
+        document.addEventListener("DOMContentLoaded", syncButtons);
+        window.addEventListener("storage", function (event) {
+          if (event.key === "humble-theme") {
+            root.setAttribute("data-theme", event.newValue === "light" ? "light" : "dark");
+            syncButtons();
+          }
+        });
+        syncButtons();
+      })();
+    </script>
+
+</head>
   <body>
     <div id="app"></div>
-    <div class="download-modal" id="download-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-card"><button class="modal-close" aria-label="Close download dialog">×</button><div class="modal-mark"><img src="/assets/humble-mark.png" alt="HUMBLE" /></div><div class="modal-eyebrow">HUMBLE MUSIC / DOWNLOAD</div><h2 id="modal-title">Your download is almost ready.</h2><p class="modal-description">We’re preparing the official GitHub release file for your device.</p><div class="sponsor-slot"><span>ADVERTISEMENT</span><div class="modal-adsterra-frame" id="modal-adsterra-slot" aria-label="Advertisement"><small class="adsterra-loading"><strong>ADVERTISEMENT</strong><span>Ads may be blocked or unavailable in your region.</span></small></div></div><div class="countdown-row"><div><small id="modal-status">Preparing your download</small><strong><span id="modal-countdown">15</span><small> sec</small></strong></div><div class="countdown-ring">H</div></div><div class="countdown-track"><span class="countdown-progress"></span></div><p class="modal-footnote">Your download starts automatically when the countdown ends.</p></div>
-    </div>
-    <script data-cfasync="false" src="https://bauval.org/14/9c10f55f9787749f376a390c03bb741a"></script>
-    <script data-cfasync="false" src="https://abscloud.org/1/4de5426ade931d8e9e947e945e1ef123"></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
