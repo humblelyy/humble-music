@@ -559,10 +559,11 @@ function animateCountUp(element, target, { from = 0, duration = 1, replayOnHover
   })
 }
 
-// GitHub release download counter. The last verified total is used as a
-// graceful fallback if GitHub rate-limits a visitor's browser request.
+// GitHub release download counter.
+// The Vercel API endpoint fetches GitHub server-side and caches the result,
+// avoiding browser-side GitHub API rate limits and CORS/network restrictions.
 const LAST_KNOWN_DOWNLOAD_TOTAL = 19
-const GITHUB_RELEASE_API = 'https://api.github.com/repos/humblelyy/Humble-Music-Player-/releases/tags/v2.0.0'
+const DOWNLOAD_STATS_ENDPOINT = '/api/downloads'
 
 async function loadLiveDownloadStats() {
   const counters = [...document.querySelectorAll('[data-live-downloads]')]
@@ -583,24 +584,22 @@ async function loadLiveDownloadStats() {
   }
 
   try {
-    const response = await fetch(GITHUB_RELEASE_API, {
-      headers: { Accept: 'application/vnd.github+json' },
-      // Allow normal browser caching to reduce GitHub API rate-limit pressure.
-      cache: 'default'
+    const response = await fetch(DOWNLOAD_STATS_ENDPOINT, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store'
     })
-    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`)
-    const release = await response.json()
-    if (!release || !Array.isArray(release.assets)) throw new Error('Unexpected GitHub release response')
-    const total = release.assets.reduce((sum, asset) =>
-      sum + (Number.isFinite(Number(asset.download_count)) ? Number(asset.download_count) : 0), 0)
-    renderTotal(total, `Live GitHub total · ${release.tag_name || 'v2.0.0'}`)
+    if (!response.ok) throw new Error(`Download stats endpoint returned ${response.status}`)
+    const data = await response.json()
+    if (!Number.isFinite(Number(data.total))) throw new Error('Invalid download stats response')
+    const total = Number(data.total)
+    renderTotal(total, `Live GitHub total · ${data.tag_name || 'v2.0.0'}`)
   } catch (error) {
     console.warn('Live HUMBLE MUSIC download total could not refresh; showing last verified total.', error)
-    renderTotal(LAST_KNOWN_DOWNLOAD_TOTAL, 'Latest available GitHub count · refresh temporarily unavailable')
+    renderTotal(LAST_KNOWN_DOWNLOAD_TOTAL, 'Showing last verified GitHub count')
   }
 }
 loadLiveDownloadStats()
-// Refresh every five minutes while the page is visible; GitHub's public API is rate-limited.
+// Refresh every five minutes while the page is visible.
 window.setInterval(() => {
   if (document.visibilityState === 'visible') loadLiveDownloadStats()
 }, 5 * 60 * 1000)

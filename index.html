@@ -60,7 +60,11 @@
     <script>
       (() => {
         const showAdDisclosure = () => {
+          // Show the disclosure only on the home page, once per browser session.
+          const homePath = window.location.pathname === '/' || window.location.pathname === '/index.html';
+          if (!homePath || sessionStorage.getItem('humbleHomeAdNoticeShown') === '1') return;
           if (document.querySelector('.first-visit-ad-notice')) return;
+          sessionStorage.setItem('humbleHomeAdNoticeShown', '1');
           const notice = document.createElement('div');
           notice.className = 'first-visit-ad-notice';
           notice.setAttribute('role', 'dialog');
