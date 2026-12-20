@@ -30,7 +30,6 @@ const nav = `
           </button>
           <a class="card-nav__logo" href="/" aria-label="HUMBLE MUSIC home"><img src="${logo}" alt="HUMBLE MUSIC"/></a>
           <div class="card-nav__actions">
-            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Light mode</span></button>
             <a class="card-nav__cta" href="/download">Get HUMBLE <span>↗</span></a>
           </div>
         </div>
@@ -59,9 +58,25 @@ const nav = `
       </div>
     </div>
   </div>
-</header>`
+</header>
+<div class="site-support-notice" role="note">
+  <span class="site-support-notice__icon" aria-hidden="true">♡</span>
+  <span><strong>A little support keeps HUMBLE MUSIC going.</strong> This website displays ads to help cover hosting, development and maintenance costs. Thanks for understanding.</span>
+</div>`
 
 const footer = `
+<section class="site-ad-section wrap" aria-label="Advertisement">
+  <div class="site-ad-section__head">
+    <span class="site-ad-section__eyebrow">SUPPORTED BY ADS</span>
+    <span class="site-ad-section__label">ADVERTISEMENT</span>
+  </div>
+  <div class="site-ad-section__slot" id="humble-footer-ad">
+    <span class="site-ad-section__mark" aria-hidden="true">H</span>
+    <strong>Advertisement space</strong>
+    <p>Ads help us cover hosting, development and maintenance costs. Thank you for supporting HUMBLE MUSIC.</p>
+    <a class="humble-sponsored-link" href="https://uplcm.com/4/12530772" target="_blank" rel="sponsored noopener noreferrer">Visit sponsor ↗</a>
+  </div>
+</section>
 <footer class="footer wrap">
   <div class="footer-main"><div class="brand footer-brand"><img src="${logo}" alt=""/><span>HUMBLE<span class="brand-light"> MUSIC</span></span></div><p>A music app for Android, made by HUMBLE Studio.</p></div>
   <div class="footer-links"><a href="/download">Download</a><a href="/updates">Updates</a><a href="/report">Report a bug</a><a href="https://github.com/humblelyy/Humble-Music-Player-/releases" target="_blank" rel="noopener">GitHub releases ↗</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a><a href="/terms">Terms</a></div>
@@ -315,8 +330,7 @@ async function loadReleaseManifest() {
 }
 loadReleaseManifest()
 
-// Downloads open the official release files immediately. No advertising redirects,
-// countdowns, pop-ups, or third-party ad scripts are used on this website.
+// Ad-supported download interstitial: clearly disclosed, cancellable, and time-limited.
 document.querySelectorAll('.download-trigger').forEach(button => {
   const arch = button.dataset.arch
   const url = arch === 'arm64' ? RELEASE.arm64 : RELEASE.arm32
@@ -326,7 +340,78 @@ document.querySelectorAll('.download-trigger').forEach(button => {
     button.setAttribute('aria-disabled', 'true')
     return
   }
-  button.addEventListener('click', () => window.location.assign(url))
+
+  button.addEventListener('click', () => {
+    if (document.querySelector('.download-ad-modal')) return
+
+    let remaining = 20
+    let intervalId = null
+    const modal = document.createElement('div')
+    modal.className = 'download-ad-modal'
+    modal.setAttribute('role', 'dialog')
+    modal.setAttribute('aria-modal', 'true')
+    modal.setAttribute('aria-labelledby', 'download-ad-title')
+    modal.innerHTML = `
+      <div class="download-ad-backdrop" data-ad-close></div>
+      <section class="download-ad-card">
+        <button class="download-ad-close" type="button" aria-label="Cancel download" data-ad-close>×</button>
+        <span class="download-ad-kicker">SUPPORTED BY ADS</span>
+        <h2 id="download-ad-title">Your download is almost ready.</h2>
+        <p class="download-ad-copy">This website displays ads to help cover hosting, development and maintenance costs. Your support helps us keep HUMBLE MUSIC available. Thank you!</p>
+        <div class="download-ad-slot" aria-label="Advertisement">
+          <span class="download-ad-label">ADVERTISEMENT</span>
+          <div class="download-ad-slot-content">
+            <span class="download-ad-slot-mark">H</span>
+            <strong>Advertisement</strong>
+            <small>Support HUMBLE MUSIC through our sponsor</small>
+            <a class="humble-sponsored-link" href="https://uplcm.com/4/12530772" target="_blank" rel="sponsored noopener noreferrer">Visit sponsor ↗</a>
+          </div>
+        </div>
+        <div class="download-ad-timer" aria-live="polite">
+          <span class="download-ad-count" data-ad-count>20</span>
+          <span><strong>Preparing your download</strong><small>Your download will start automatically when the timer ends.</small></span>
+        </div>
+        <div class="download-ad-progress"><span data-ad-progress></span></div>
+        <button class="download-ad-continue" type="button" disabled data-ad-continue>Preparing… 20s</button>
+        <button class="download-ad-cancel" type="button" data-ad-close>Cancel and return</button>
+        <p class="download-ad-footnote">No additional software is installed. The APK download comes directly from the official HUMBLE MUSIC GitHub release.</p>
+      </section>`
+    document.body.append(modal)
+    document.body.classList.add('download-ad-open')
+
+    const count = modal.querySelector('[data-ad-count]')
+    const progress = modal.querySelector('[data-ad-progress]')
+    const continueButton = modal.querySelector('[data-ad-continue]')
+    const close = () => {
+      if (intervalId) window.clearInterval(intervalId)
+      modal.remove()
+      document.body.classList.remove('download-ad-open')
+    }
+    modal.querySelectorAll('[data-ad-close]').forEach(el => el.addEventListener('click', close))
+    const startDownload = () => {
+      close()
+      window.location.assign(url)
+    }
+    intervalId = window.setInterval(() => {
+      remaining -= 1
+      count.textContent = String(remaining)
+      progress.style.width = `${((20 - remaining) / 20) * 100}%`
+      continueButton.textContent = `Preparing… ${remaining}s`
+      if (remaining <= 0) {
+        window.clearInterval(intervalId)
+        intervalId = null
+        continueButton.disabled = false
+        continueButton.textContent = 'Download now ↓'
+        count.textContent = '✓'
+        continueButton.addEventListener('click', startDownload, { once: true })
+        startDownload()
+      }
+    }, 1000)
+    continueButton.addEventListener('click', () => {
+      if (!continueButton.disabled) startDownload()
+    })
+    modal.querySelector('.download-ad-cancel').focus()
+  })
 })
 
 // Lightweight entrance motion; respects users who prefer reduced motion.
@@ -683,4 +768,41 @@ setupFallingText()
     })
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 })
   cards.forEach(card => observer.observe(card))
+})()
+
+
+// Advertising disclosure: shown to every visitor on each new page visit.
+(() => {
+
+  const notice = document.createElement('div')
+  notice.className = 'first-visit-ad-notice'
+  notice.setAttribute('role', 'dialog')
+  notice.setAttribute('aria-modal', 'true')
+  notice.setAttribute('aria-labelledby', 'first-visit-ad-title')
+  notice.innerHTML = `
+    <section class="first-visit-ad-notice__card">
+      <span class="first-visit-ad-notice__eyebrow">A QUICK HEADS-UP</span>
+      <div class="first-visit-ad-notice__symbol" aria-hidden="true">H</div>
+      <h2 id="first-visit-ad-title">A note before you explore.</h2>
+      <p>HUMBLE MUSIC is supported by advertisements. Ads help us cover the costs of hosting, maintaining and improving this project, so we can keep bringing you updates.</p>
+      <p class="first-visit-ad-notice__thanks">Thanks for supporting an independent project. We hope you enjoy your music experience.</p>
+      <button class="first-visit-ad-notice__continue" type="button">I understand, continue <span aria-hidden="true">↗</span></button>
+      <small>Some advertisements may open in a new tab. You can continue browsing after acknowledging this notice.</small>
+    </section>`
+  document.body.append(notice)
+  document.body.classList.add('first-visit-ad-notice-open')
+
+  const continueButton = notice.querySelector('button')
+  const dismiss = () => {
+    notice.remove()
+    document.body.classList.remove('first-visit-ad-notice-open')
+  }
+  continueButton.addEventListener('click', dismiss)
+  continueButton.focus()
+  notice.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      // The notice requires acknowledgement; Escape does not silently dismiss it.
+      event.preventDefault()
+    }
+  })
 })()
