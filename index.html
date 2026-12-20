@@ -56,5 +56,44 @@
         s.src = 'https://nap5k.com/tag.min.js';
       })(document.body.appendChild(document.createElement('script')));
     </script>
+
+    <script>
+      (() => {
+        const showAdDisclosure = () => {
+          if (document.querySelector('.first-visit-ad-notice')) return;
+          const notice = document.createElement('div');
+          notice.className = 'first-visit-ad-notice';
+          notice.setAttribute('role', 'dialog');
+          notice.setAttribute('aria-modal', 'true');
+          notice.setAttribute('aria-labelledby', 'first-visit-ad-title');
+          notice.innerHTML = `
+            <section class="first-visit-ad-notice__card">
+              <span class="first-visit-ad-notice__eyebrow">A QUICK HEADS-UP</span>
+              <div class="first-visit-ad-notice__symbol"><img src="/assets/humble-music-classic-logo.webp" alt="HUMBLE MUSIC logo"></div>
+              <h2 id="first-visit-ad-title">A note before you explore.</h2>
+              <p>HUMBLE MUSIC is supported by advertisements. Ads help us cover the costs of hosting, maintaining and improving this project, so we can keep bringing you updates.</p>
+              <p class="first-visit-ad-notice__thanks">Thanks for supporting an independent project. We hope you enjoy your music experience.</p>
+              <small>This notice will close automatically in 5 seconds. Some advertisements may open in a new tab.</small>
+            </section>`;
+          document.body.appendChild(notice);
+          document.body.classList.add('first-visit-ad-notice-open');
+          const dismiss = () => {
+            if (!notice.isConnected) return;
+            notice.remove();
+            document.body.classList.remove('first-visit-ad-notice-open');
+          };
+          window.setTimeout(dismiss, 5000);
+          notice.addEventListener('keydown', event => {
+            if (event.key === 'Escape') event.preventDefault();
+          });
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', showAdDisclosure, { once: true });
+        } else {
+          showAdDisclosure();
+        }
+      })();
+    </script>
+
   </body>
 </html>

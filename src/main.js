@@ -75,6 +75,8 @@ const footer = `
     <strong>Advertisement space</strong>
     <p>Ads help us cover hosting, development and maintenance costs. Thank you for supporting HUMBLE MUSIC.</p>
     <a class="humble-sponsored-link" href="https://uplcm.com/4/12530772" target="_blank" rel="sponsored noopener noreferrer">Visit sponsor ↗</a>
+            <a class="humble-sponsored-link" href="https://uplcm.com/4/12530877" target="_blank" rel="sponsored noopener noreferrer">Explore another sponsor ↗</a>
+    <a class="humble-sponsored-link" href="https://uplcm.com/4/12530877" target="_blank" rel="sponsored noopener noreferrer">Explore another sponsor ↗</a>
   </div>
 </section>
 <footer class="footer wrap">
@@ -557,22 +559,17 @@ function animateCountUp(element, target, { from = 0, duration = 1, replayOnHover
   })
 }
 
+// GitHub release download counter. The last verified total is used as a
+// graceful fallback if GitHub rate-limits a visitor's browser request.
+const LAST_KNOWN_DOWNLOAD_TOTAL = 19
+const GITHUB_RELEASE_API = 'https://api.github.com/repos/humblelyy/Humble-Music-Player-/releases/tags/v2.0.0'
+
 async function loadLiveDownloadStats() {
   const counters = [...document.querySelectorAll('[data-live-downloads]')]
   if (!counters.length) return
   const statusNodes = [...document.querySelectorAll('[data-download-status]')]
-  const endpoint = 'https://api.github.com/repos/humblelyy/Humble-Music-Player-/releases?per_page=100'
-  try {
-    const response = await fetch(endpoint, {
-      headers: { Accept: 'application/vnd.github+json' },
-      cache: 'no-store'
-    })
-    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`)
-    const releases = await response.json()
-    const total = releases.reduce((sum, release) =>
-      sum + (Array.isArray(release.assets)
-        ? release.assets.reduce((assetSum, asset) => assetSum + (Number(asset.download_count) || 0), 0)
-        : 0), 0)
+
+  const renderTotal = (total, status) => {
     counters.forEach(element => {
       element.textContent = '0'
       animateCountUp(element, total, {
@@ -582,12 +579,24 @@ async function loadLiveDownloadStats() {
       })
       element.setAttribute('aria-label', `${total.toLocaleString('en-US')} total APK downloads`)
     })
-    const refreshed = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    statusNodes.forEach(node => node.textContent = `Live GitHub total · refreshed ${refreshed}`)
+    statusNodes.forEach(node => { node.textContent = status })
+  }
+
+  try {
+    const response = await fetch(GITHUB_RELEASE_API, {
+      headers: { Accept: 'application/vnd.github+json' },
+      // Allow normal browser caching to reduce GitHub API rate-limit pressure.
+      cache: 'default'
+    })
+    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`)
+    const release = await response.json()
+    if (!release || !Array.isArray(release.assets)) throw new Error('Unexpected GitHub release response')
+    const total = release.assets.reduce((sum, asset) =>
+      sum + (Number.isFinite(Number(asset.download_count)) ? Number(asset.download_count) : 0), 0)
+    renderTotal(total, `Live GitHub total · ${release.tag_name || 'v2.0.0'}`)
   } catch (error) {
-    console.warn('Live HUMBLE MUSIC download totals are unavailable.', error)
-    counters.forEach(element => { element.textContent = '—'; element.setAttribute('aria-label', 'Download total currently unavailable') })
-    statusNodes.forEach(node => node.textContent = 'Live total temporarily unavailable')
+    console.warn('Live HUMBLE MUSIC download total could not refresh; showing last verified total.', error)
+    renderTotal(LAST_KNOWN_DOWNLOAD_TOTAL, 'Latest available GitHub count · refresh temporarily unavailable')
   }
 }
 loadLiveDownloadStats()
@@ -768,41 +777,4 @@ setupFallingText()
     })
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 })
   cards.forEach(card => observer.observe(card))
-})()
-
-
-// Advertising disclosure: shown to every visitor on each new page visit.
-(() => {
-
-  const notice = document.createElement('div')
-  notice.className = 'first-visit-ad-notice'
-  notice.setAttribute('role', 'dialog')
-  notice.setAttribute('aria-modal', 'true')
-  notice.setAttribute('aria-labelledby', 'first-visit-ad-title')
-  notice.innerHTML = `
-    <section class="first-visit-ad-notice__card">
-      <span class="first-visit-ad-notice__eyebrow">A QUICK HEADS-UP</span>
-      <div class="first-visit-ad-notice__symbol" aria-hidden="true">H</div>
-      <h2 id="first-visit-ad-title">A note before you explore.</h2>
-      <p>HUMBLE MUSIC is supported by advertisements. Ads help us cover the costs of hosting, maintaining and improving this project, so we can keep bringing you updates.</p>
-      <p class="first-visit-ad-notice__thanks">Thanks for supporting an independent project. We hope you enjoy your music experience.</p>
-      <button class="first-visit-ad-notice__continue" type="button">I understand, continue <span aria-hidden="true">↗</span></button>
-      <small>Some advertisements may open in a new tab. You can continue browsing after acknowledging this notice.</small>
-    </section>`
-  document.body.append(notice)
-  document.body.classList.add('first-visit-ad-notice-open')
-
-  const continueButton = notice.querySelector('button')
-  const dismiss = () => {
-    notice.remove()
-    document.body.classList.remove('first-visit-ad-notice-open')
-  }
-  continueButton.addEventListener('click', dismiss)
-  continueButton.focus()
-  notice.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      // The notice requires acknowledgement; Escape does not silently dismiss it.
-      event.preventDefault()
-    }
-  })
 })()

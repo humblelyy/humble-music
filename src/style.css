@@ -974,3 +974,108 @@ body.first-visit-ad-notice-open { overflow: hidden; }
   .download-ad-timer strong { font-size: 11px; }
   .download-ad-timer small { font-size: 9px; }
 }
+
+
+/* Screenshot-matched shared palette for both advertisement dialogs */
+:root {
+  --ad-dialog-bg-top: #17191b;
+  --ad-dialog-bg-bottom: #0e1011;
+  --ad-dialog-border: rgba(222, 224, 229, .20);
+  --ad-dialog-text: #f2f2f3;
+  --ad-dialog-muted: #b9bbc2;
+  --ad-dialog-soft: #858890;
+  --ad-dialog-lavender: #b7a3fa;
+  --ad-dialog-lavender-light: #c9baff;
+}
+.download-ad-backdrop,
+.first-visit-ad-notice {
+  background: rgba(5, 7, 6, .90);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+}
+.download-ad-card,
+.first-visit-ad-notice__card {
+  color: var(--ad-dialog-text);
+  border: 1px solid var(--ad-dialog-border);
+  border-radius: 25px;
+  background: linear-gradient(145deg, var(--ad-dialog-bg-top), var(--ad-dialog-bg-bottom));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .62), inset 0 1px rgba(255,255,255,.035);
+}
+.download-ad-kicker,
+.first-visit-ad-notice__eyebrow {
+  color: var(--ad-dialog-lavender-light);
+}
+.download-ad-card h2,
+.first-visit-ad-notice__card h2 {
+  color: var(--ad-dialog-text);
+}
+.download-ad-copy,
+.first-visit-ad-notice__card p {
+  color: var(--ad-dialog-muted);
+}
+.first-visit-ad-notice__card .first-visit-ad-notice__thanks {
+  color: #e2e1e5;
+}
+.first-visit-ad-notice__symbol,
+.download-ad-slot-mark {
+  border-color: rgba(183,163,250,.34);
+  background: rgba(183,163,250,.10);
+  color: var(--ad-dialog-lavender-light);
+}
+.first-visit-ad-notice__continue,
+.download-ad-continue {
+  border: 1px solid rgba(183,163,250,.95);
+  background: var(--ad-dialog-lavender);
+  color: #17131f;
+  box-shadow: 0 0 0 2px rgba(62,139,255,.95), inset 0 1px rgba(255,255,255,.36);
+}
+.first-visit-ad-notice__continue:hover,
+.download-ad-continue:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+.first-visit-ad-notice__card small,
+.download-ad-footnote {
+  color: var(--ad-dialog-soft);
+}
+.download-ad-close {
+  border-color: rgba(255,255,255,.14);
+  background: rgba(255,255,255,.035);
+  color: #d9d9df;
+}
+.download-ad-slot {
+  border-color: rgba(220,222,228,.20);
+  background-color: #111314;
+}
+.download-ad-label { color: #858890; }
+.download-ad-slot-content { color: #e6e5e9; }
+.download-ad-cancel { color: #b9bbc2; }
+.download-ad-continue:disabled {
+  background: #34343a;
+  color: #96969e;
+  box-shadow: none;
+}
+
+
+/* HUMBLE MUSIC brand alignment: neutral charcoal + site green, no purple */
+:root {
+  --ad-dialog-lavender: #a4d5b6;
+  --ad-dialog-lavender-light: #c4ead2;
+}
+.download-ad-kicker,
+.first-visit-ad-notice__eyebrow { color: #a4d5b6; }
+.first-visit-ad-notice__symbol {
+  width: 54px; height: 54px; padding: 0; overflow: hidden;
+  border: 1px solid rgba(164,213,182,.28);
+  border-radius: 15px; background: rgba(164,213,182,.06);
+}
+.first-visit-ad-notice__symbol img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+}
+.download-ad-slot-mark {
+  border-color: rgba(164,213,182,.28);
+  background: rgba(164,213,182,.08); color: #c4ead2;
+}
+.first-visit-ad-notice__continue, .download-ad-continue:not(:disabled) {
+  border-color: rgba(164,213,182,.65); background: #a4d5b6; color: #101512;
+  box-shadow: none;
+}
