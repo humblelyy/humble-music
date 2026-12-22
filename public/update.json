@@ -4,7 +4,7 @@
   "releaseUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/tag/v2.0.0",
   "apkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.1/Humble_Music_V2.0.1.apk",
   "arm64ApkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.1.apk",
-  "arm32ApkUrl": "",
+  "arm32ApkUrl": "https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.1/Humble_Music_V2.0.1.apk",
   "releaseDate": "2026-12-07",
   "changelog": [
     "Fixed the Spotify Login System",
