@@ -5,8 +5,8 @@ const ROOT = ''
 // iOS and Android TV are intentionally unavailable until official packages are ready.
 const RELEASE = {
   tag: 'https://github.com/humblelyy/Humble-Music-Player-/releases/tag/v2.0.1',
-  arm32: '',
-  arm64: 'https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.0/Humble_Music_v2.0.1.apk',
+  arm32: 'https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.1/Humble_Music_V2.0.1.apk',
+  arm64: 'https://github.com/humblelyy/Humble-Music-Player-/releases/download/v2.0.1/Humble_Music_V2.0.1.apk',
 }
 const app = document.querySelector('#app')
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -592,7 +592,7 @@ async function loadLiveDownloadStats() {
     const data = await response.json()
     if (!Number.isFinite(Number(data.total))) throw new Error('Invalid download stats response')
     const total = Number(data.total)
-    renderTotal(total, `Live GitHub total · ${data.tag_name || 'v2.0.0'}`)
+    renderTotal(total, `Live GitHub total · ${data.tag_name || 'v2.0.1'}`)
   } catch (error) {
     console.warn('Live HUMBLE MUSIC download total could not refresh; showing last verified total.', error)
     renderTotal(LAST_KNOWN_DOWNLOAD_TOTAL, 'Showing last verified GitHub count')
